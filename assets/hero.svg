@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05010f"/>
+      <stop offset="0.55" stop-color="#0d0624"/>
+      <stop offset="1" stop-color="#05010f"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#c4b5fd"/>
+      <stop offset="0.5" stop-color="#22d3ee"/>
+      <stop offset="0.65" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#ffffff"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="blobA"><stop offset="0" stop-color="#7c3aed" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blobB"><stop offset="0" stop-color="#06b6d4" stop-opacity=".40"/><stop offset="1" stop-color="#06b6d4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blobC"><stop offset="0" stop-color="#db2777" stop-opacity=".30"/><stop offset="1" stop-color="#db2777" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#c4b5fd"/><stop offset=".6" stop-color="#7c3aed" stop-opacity=".6"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#a78bfa" stroke-opacity=".07"/>
+      <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="0 40" dur="3s" repeatCount="indefinite"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="typeClip">
+      <rect x="70" y="232" height="40" width="0">
+        <animate attributeName="width" values="0;0;720;720;0" keyTimes="0;0.08;0.45;0.9;1" dur="7s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1"/>
+      </rect>
+    </clipPath>
+    <style>
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+      .fade1{opacity:0;animation:fadeUp .9s ease-out .2s forwards}
+      .fade2{opacity:0;animation:fadeUp .9s ease-out .6s forwards}
+      .fade3{opacity:0;animation:fadeUp .9s ease-out 1.0s forwards}
+      .fade4{opacity:0;animation:fadeUp .9s ease-out 1.4s forwards}
+      @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      .blink{animation:blink 1s steps(1) infinite}
+      @keyframes blink{50%{opacity:0}}
+      .pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:930px 220px}
+      @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:1}}
+      .ring{fill:none;stroke:#a78bfa;stroke-opacity:.25;stroke-dasharray:4 8}
+      .spin{animation:spin 30s linear infinite;transform-origin:930px 220px}
+      .spinR{animation:spin 45s linear infinite reverse;transform-origin:930px 220px}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .chip rect{fill:#0f0a24;stroke:#a78bfa;stroke-opacity:.6}
+      .chip text{fill:#e9d5ff;font-size:14px;font-weight:600}
+      .float1{animation:float 5s ease-in-out infinite}
+      .float2{animation:float 6s ease-in-out -2s infinite}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      .scan{animation:scan 4s linear infinite}
+      @keyframes scan{from{transform:translateY(-40px)}to{transform:translateY(480px)}}
+    </style>
+  </defs>
+
+  <rect width="1200" height="440" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="440" rx="18" fill="url(#grid)"/>
+
+  <!-- drifting colour blobs -->
+  <circle r="260" fill="url(#blobA)">
+    <animate attributeName="cx" values="200;420;200" dur="14s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="120;300;120" dur="11s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="240" fill="url(#blobB)">
+    <animate attributeName="cx" values="1000;780;1000" dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="340;140;340" dur="15s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="200" fill="url(#blobC)">
+    <animate attributeName="cx" values="650;520;650" dur="17s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="460;380;460" dur="13s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- scanning line -->
+  <rect class="scan" x="0" y="0" width="1200" height="2" fill="#22d3ee" opacity=".18"/>
+
+  <!-- particles -->
+  <g fill="#c4b5fd">
+    <circle cx="80" cy="400" r="1.6"><animate attributeName="cy" values="440;-10" dur="9s" repeatCount="indefinite"/></circle>
+    <circle cx="260" cy="400" r="1.2"><animate attributeName="cy" values="440;-10" dur="12s" begin="-4s" repeatCount="indefinite"/></circle>
+    <circle cx="470" cy="400" r="1.8"><animate attributeName="cy" values="440;-10" dur="10s" begin="-7s" repeatCount="indefinite"/></circle>
+    <circle cx="640" cy="400" r="1.2"><animate attributeName="cy" values="440;-10" dur="8s" begin="-2s" repeatCount="indefinite"/></circle>
+    <circle cx="1120" cy="400" r="1.5"><animate attributeName="cy" values="440;-10" dur="11s" begin="-5s" repeatCount="indefinite"/></circle>
+    <circle cx="1170" cy="400" r="1.1"><animate attributeName="cy" values="440;-10" dur="13s" begin="-9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- left: identity -->
+  <g class="fade1">
+    <rect x="70" y="70" width="238" height="30" rx="15" fill="#22d3ee" fill-opacity=".12" stroke="#22d3ee" stroke-opacity=".5"/>
+    <circle cx="90" cy="85" r="5" fill="#22c55e"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <text x="104" y="90" class="mono" font-size="13" fill="#a5f3fc">open to AI / LLM roles</text>
+  </g>
+
+  <text x="68" y="168" class="sans fade2" font-size="66" font-weight="800" fill="url(#txt)" letter-spacing="-1.5">Pankaj Vashisht</text>
+
+  <g class="fade3">
+    <text x="70" y="212" class="sans" font-size="21" fill="#c4b5fd" font-weight="600">AI / LLM Engineer · Agent Systems · LLM Infra · Full-Stack</text>
+  </g>
+
+  <g class="mono" font-size="19">
+    <g clip-path="url(#typeClip)">
+      <text x="70" y="258" fill="#22d3ee">&gt;</text>
+      <text x="92" y="258" fill="#e5e7eb">Founding Engineer @ Questera · built Greta's agent loop</text>
+    </g>
+  </g>
+
+  <g class="fade4 mono" font-size="15">
+    <rect x="70" y="300" width="160" height="70" rx="12" fill="#ffffff" fill-opacity=".04" stroke="#a78bfa" stroke-opacity=".35"/>
+    <text x="88" y="336" class="sans" font-size="28" font-weight="800" fill="#ffffff">$400K</text>
+    <text x="88" y="357" fill="#a1a1aa" font-size="12">Greta · in 4 weeks</text>
+
+    <rect x="240" y="300" width="160" height="70" rx="12" fill="#ffffff" fill-opacity=".04" stroke="#22d3ee" stroke-opacity=".35"/>
+    <text x="258" y="336" class="sans" font-size="28" font-weight="800" fill="#ffffff">45×</text>
+    <text x="258" y="357" fill="#a1a1aa" font-size="12">faster TTFB on AKS</text>
+
+    <rect x="410" y="300" width="160" height="70" rx="12" fill="#ffffff" fill-opacity=".04" stroke="#f472b6" stroke-opacity=".35"/>
+    <text x="428" y="336" class="sans" font-size="28" font-weight="800" fill="#ffffff">$0.02</text>
+    <text x="428" y="357" fill="#a1a1aa" font-size="12">per Zealoop ticket</text>
+
+    <rect x="580" y="300" width="160" height="70" rx="12" fill="#ffffff" fill-opacity=".04" stroke="#facc15" stroke-opacity=".35"/>
+    <text x="598" y="336" class="sans" font-size="28" font-weight="800" fill="#ffffff">4 SaaS</text>
+    <text x="598" y="357" fill="#a1a1aa" font-size="12">built &amp; run solo</text>
+  </g>
+
+  <!-- right: orbit system -->
+  <circle cx="930" cy="220" r="95" class="ring"/>
+  <circle cx="930" cy="220" r="160" class="ring"/>
+
+  <circle cx="930" cy="220" r="70" fill="url(#core)" class="pulse"/>
+  <text x="930" y="216" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#0b0618">LLM</text>
+  <text x="930" y="234" text-anchor="middle" class="mono" font-size="11" fill="#1e1238">agents</text>
+
+  <!-- inner orbit -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 930 220" to="360 930 220" dur="12s" repeatCount="indefinite"/>
+    <g transform="translate(930 125)"><circle r="5" fill="#22d3ee" filter="url(#glow)"/></g>
+    <g transform="translate(1025 220)"><circle r="4" fill="#f472b6" filter="url(#glow)"/></g>
+    <g transform="translate(835 220)"><circle r="4" fill="#facc15" filter="url(#glow)"/></g>
+  </g>
+
+  <!-- outer orbit with products -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 930 220" to="-360 930 220" dur="40s" repeatCount="indefinite"/>
+    <g class="chip" transform="translate(930 60)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      <rect x="-50" y="-16" width="100" height="32" rx="16"/>
+      <text text-anchor="middle" y="5" class="sans">Greta</text>
+    </g></g>
+    <g class="chip" transform="translate(1090 220)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      <rect x="-56" y="-16" width="112" height="32" rx="16"/>
+      <text text-anchor="middle" y="5" class="sans">Zealoop</text>
+    </g></g>
+    <g class="chip" transform="translate(930 380)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      <rect x="-58" y="-16" width="116" height="32" rx="16"/>
+      <text text-anchor="middle" y="5" class="sans">Volanea</text>
+    </g></g>
+    <g class="chip" transform="translate(770 220)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      <rect x="-48" y="-16" width="96" height="32" rx="16"/>
+      <text text-anchor="middle" y="5" class="sans">Velos</text>
+    </g></g>
+    <g class="chip" transform="translate(1043 107)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      <rect x="-54" y="-16" width="108" height="32" rx="16"/>
+      <text text-anchor="middle" y="5" class="sans">Seovyn</text>
+    </g></g>
+    <g class="chip" transform="translate(817 333)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>
+      <rect x="-40" y="-16" width="80" height="32" rx="16"/>
+      <text text-anchor="middle" y="5" class="sans">MCP</text>
+    </g></g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="438" rx="18" fill="none" stroke="#a78bfa" stroke-opacity=".25"/>
+</svg>
